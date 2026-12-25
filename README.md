@@ -111,8 +111,9 @@ esphome upload --file 12-1.1.12.bin --device <clock-ip> --ota-password <ota-pass
 ```
 
 After the reboot the original firmware runs again (and the vendor app finds
-the clock as before). If you flashed over USB and want a clean restore, write
-the vendor image to the app partition with esptool the same way.
+the clock as before). Note: booting the stock firmware wipes the stored
+preferences, so after coming back to Atmos++ the alarm is disabled and wake
+time/weekday switches are at their defaults.
 
 ## Build from source
 
