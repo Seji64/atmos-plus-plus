@@ -389,7 +389,7 @@ number:
     min_value: 1
     max_value: 30
     step: 1
-    initial_value: 9
+    initial_value: 10
     optimistic: true
     restore_value: true
     unit_of_measurement: "min"

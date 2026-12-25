@@ -22,7 +22,7 @@ mode, a configurable button layout and a BLE proxy you can switch off in the UI.
   - configurable wake time (`Alarm Time`, default 07:05) and weekday switches
     (Mon–Sun, default Mon–Fri)
   - snooze: short tap on either button — duration configurable via `Snooze Time`
-    (1–30 min, default 9)
+    (1–30 min, default 10)
   - off: long press on button 2, 5 s confirmation on the display
   - 5 selectable tones (`Alarm Sound`: Classic, Beep, Digital, Mechanical,
     Simple) — WAV embedded in the flash, played by the onboard I2S speaker
