@@ -1,0 +1,15 @@
+{
+  "name": "Atmos++",
+  "version": "1.2.0",
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "ota": {
+        "path": "atmos-plus-plus-1.2.0.ota.bin",
+        "md5": "6287048ddc0b23e4da490e5f1efd1876",
+        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.2.0",
+        "summary": "Firmware updates via Home Assistant: new update entity, no WiFi credentials in the images."
+      }
+    }
+  ]
+}
