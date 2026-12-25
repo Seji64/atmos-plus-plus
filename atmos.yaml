@@ -326,6 +326,7 @@ number:
   - platform: template
     id: night_mode_number_start
     name: "Night Mode Start Hour"
+    entity_category: config
     min_value: 0
     max_value: 23
     step: 1
@@ -337,6 +338,7 @@ number:
   - platform: template
     id: night_mode_number_end
     name: "Night Mode End Hour"
+    entity_category: config
     min_value: 0
     max_value: 23
     step: 1
@@ -349,6 +351,7 @@ number:
   - platform: template
     id: temp_calib
     name: "Temperature Offset"
+    entity_category: config
     min_value: -10
     max_value: 10
     step: 0.5
@@ -359,6 +362,7 @@ number:
   - platform: template
     id: hum_calib
     name: "Humidity Offset"
+    entity_category: config
     min_value: -30
     max_value: 30
     step: 1
@@ -369,6 +373,7 @@ number:
   - platform: template
     id: pres_calib
     name: "Pressure Offset"
+    entity_category: config
     min_value: -30
     max_value: 30
     step: 1
@@ -486,6 +491,7 @@ switch:
   - platform: template
     id: sw_ble_proxy
     name: "BLE Proxy"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
     lambda: return id(ble).is_active();
@@ -496,6 +502,7 @@ switch:
   - platform: template
     id: sw_clock
     name: "Screen Clock"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
     lambda: return id(scr_clock);
@@ -506,6 +513,7 @@ switch:
   - platform: template
     id: sw_temp
     name: "Screen Temperature"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
     lambda: return id(scr_temp);
@@ -516,6 +524,7 @@ switch:
   - platform: template
     id: sw_humidity
     name: "Screen Humidity"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
     lambda: return id(scr_humidity);
@@ -526,6 +535,7 @@ switch:
   - platform: template
     id: sw_pressure
     name: "Screen Pressure"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
     lambda: return id(scr_pressure);
@@ -536,6 +546,7 @@ switch:
   - platform: template
     id: sw_gas
     name: "Screen Gas"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
     lambda: return id(scr_gas);
@@ -546,6 +557,7 @@ switch:
   - platform: template
     id: sw_iaq
     name: "Screen IAQ"
+    entity_category: config
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
     lambda: return id(scr_iaq);
@@ -571,6 +583,7 @@ select:
   - platform: template
     id: btn1_tap_action
     name: "Button 1 tap action"
+    entity_category: config
     options:
       - none
       - brightness_up
@@ -584,6 +597,7 @@ select:
   - platform: template
     id: btn1_long_action
     name: "Button 1 long press action"
+    entity_category: config
     options:
       - none
       - brightness_up
@@ -597,6 +611,7 @@ select:
   - platform: template
     id: btn2_tap_action
     name: "Button 2 tap action"
+    entity_category: config
     options:
       - none
       - brightness_up
@@ -610,6 +625,7 @@ select:
   - platform: template
     id: btn2_long_action
     name: "Button 2 long press action"
+    entity_category: config
     options:
       - none
       - brightness_up
@@ -705,6 +721,7 @@ text_sensor:
     bme68x_bsec2_id: bsec
     iaq_accuracy:
       name: "IAQ Accuracy"
+      entity_category: diagnostic
 
 # ---------- Buttons: touch on GPIO4 / GPIO5 ----------
 binary_sensor:
