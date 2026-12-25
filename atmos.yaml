@@ -90,7 +90,7 @@ script:
           id(alarm_snoozed) = true;
       - media_player.stop:
           id: mp
-      - delay: 9min
+      - delay: !lambda "return (uint32_t)(id(snooze_time).state * 60000.0f);"
       - if:
           condition:
             lambda: return id(alarm_snoozed);
@@ -381,6 +381,18 @@ number:
     optimistic: true
     restore_value: true
     unit_of_measurement: "hPa"
+  # Alarm snooze duration in minutes (persisted)
+  - platform: template
+    id: snooze_time
+    name: "Snooze Time"
+    entity_category: config
+    min_value: 1
+    max_value: 30
+    step: 1
+    initial_value: 9
+    optimistic: true
+    restore_value: true
+    unit_of_measurement: "min"
 
 # ---------- Custom Message ----------
 text:
