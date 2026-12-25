@@ -1,6 +1,17 @@
+substitutions:
+  # Placeholder credentials used by the prebuilt release images. Change them for your
+  # own build, or override them in a config that pulls this file in via `packages:`.
+  ap_password: your-fallback-ap-password
+  ota_password: your-ota-password
+
 esphome:
   name: atmos
   friendly_name: Atmos Smart Clock
+  project:
+    # Bump the version on every release — the update manifest on GitHub Pages
+    # (https://seji64.github.io/atmos-plus-plus/manifest.json) carries the same number.
+    name: seji64.atmos-plus-plus
+    version: "1.2.0"
 
 esp32:
   board: esp32-c6-devkitc-1
@@ -19,17 +30,35 @@ logger:
 
 api:
 
+http_request:
+  timeout: 10s
+  # The default 512-byte receive buffer is too small for the update manifest (and
+  # GitHub release URLs would overflow it, too).
+  buffer_size_rx: 2048
+
 ota:
   - platform: esphome
-    password: !secret ota_password
+    password: ${ota_password}
     allow_partition_access: true
+  # Lets the device download and flash a new image itself (see `update:` below).
+  - platform: http_request
+
+update:
+  - platform: http_request
+    name: Firmware
+    # ESP-Web-Tools manifest on GitHub Pages (release URLs redirect and break the
+    # http_request buffer, so no github.com/releases path here).
+    source: https://seji64.github.io/atmos-plus-plus/manifest.json
+    update_interval: 6h
 
 wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
+  # Deliberately no SSID/password here: nothing is compiled into the image, so the
+  # prebuilt binaries are secret-free and WiFi credentials stored via the captive
+  # portal (ESPHome preferences, constant key while no STA is configured) survive
+  # every firmware update — including OTAs pushed from Home Assistant.
   ap:
     ssid: Atmos Fallback
-    password: !secret ap_password
+    password: ${ap_password}
 
 captive_portal:
 
