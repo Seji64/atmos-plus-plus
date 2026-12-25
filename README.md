@@ -99,7 +99,7 @@ place.
 
 ### Updates
 
-**From Home Assistant** — on v1.2.0 or later the clock exposes
+**From Home Assistant** — on v1.2.1 or later the clock exposes
 `update.atmos_smart_clock_firmware` (polls the manifest every 6 hours). When a
 new release is published the entity turns *Update available*; *Install* makes
 the clock fetch `https://seji64.github.io/atmos-plus-plus/atmos-plus-plus-<version>.ota.bin`
@@ -109,13 +109,13 @@ forces an immediate check. Your WiFi credentials are kept — the images carry n
 **Manually:**
 
 ```sh
-esphome upload --file atmos-plus-plus-1.2.0.ota.bin --device <clock-ip> --ota-password <ota-password>
+esphome upload --file atmos-plus-plus-1.2.1.ota.bin --device <clock-ip> --ota-password <ota-password>
 ```
 
 or from the source tree: `esphome upload atmos.yaml --device <clock-ip>`.
 
 > Clocks on v1.1.1 or older have no update entity yet — they need one manual
-> flash of v1.2.0 (either way above). Since v1.2.0 contains no WiFi credentials,
+> flash of v1.2.1 (either way above). Since v1.2.1 contains no WiFi credentials,
 > that first boot also means one captive-portal provisioning (see above).
 
 ### Back to stock
