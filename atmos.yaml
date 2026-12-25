@@ -41,7 +41,7 @@ time:
     id: sntp_time
     timezone: Europe/Berlin
 
-# ---------- Wecker (Firmware) ----------
+# ---------- Alarm (firmware) ----------
 script:
   - id: alarm_start
     mode: single
@@ -54,7 +54,7 @@ script:
           value: 12
       - text.set:
           id: custom_message_input
-          value: "Guten Morgen"
+          value: "Good Morning"
       - lambda: id(msg_until) = millis() + 300000;
       - media_player.volume_set:
           id: mp
@@ -63,10 +63,25 @@ script:
           condition:
             lambda: return id(alarm_ringing);
           then:
-            - media_player.speaker.play_on_device_media_file:
-                id: mp
-                media_file: wecker_wav
-            - delay: 33s
+            - lambda: |-
+                std::string s = std::string(id(alarm_sound).current_option());
+                if (s == "Beep") {
+                  id(mp)->play_file(id(snd_beep), false, false);
+                  id(alarm_duration) = 6000;
+                } else if (s == "Digital") {
+                  id(mp)->play_file(id(snd_digital), false, false);
+                  id(alarm_duration) = 6000;
+                } else if (s == "Mechanical") {
+                  id(mp)->play_file(id(snd_mechanical), false, false);
+                  id(alarm_duration) = 9000;
+                } else if (s == "Simple") {
+                  id(mp)->play_file(id(snd_simple), false, false);
+                  id(alarm_duration) = 7000;
+                } else {
+                  id(mp)->play_file(id(snd_classic), false, false);
+                  id(alarm_duration) = 33000;
+                }
+            - delay: !lambda "return id(alarm_duration);"
   - id: alarm_snooze
     mode: restart
     then:
@@ -92,15 +107,15 @@ script:
       - script.stop: alarm_snooze
       - text.set:
           id: custom_message_input
-          value: "Wecker aus"
-      - lambda: id(msg_until) = millis() + 60000;
+          value: "Alarm off"
+      - lambda: id(msg_until) = millis() + 5000;
 
-# Night Mode: Display nachts aus, Touch weckt für 30 s
-# ---------- Wecker: konfigurierbare Zeit + Tage ----------
+# Night Mode: display off at night, any touch wakes it for 30 s
+# ---------- Alarm: configurable time + weekdays ----------
 datetime:
   - platform: template
     id: alarm_time
-    name: "Weckzeit"
+    name: "Alarm Time"
     type: TIME
     optimistic: true
     restore_value: true
@@ -204,6 +219,9 @@ globals:
   - id: msg_until
     type: uint32_t
     initial_value: '0'
+  - id: alarm_duration
+    type: uint32_t
+    initial_value: '0'
   - id: btn1_press_ms
     type: uint32_t
     initial_value: '0'
@@ -283,7 +301,7 @@ display:
         it.printdigit(0, "--:--");
       }
 
-# ---------- Helligkeit ----------
+# ---------- Brightness ----------
 number:
   - platform: template
     id: brightness
@@ -346,7 +364,7 @@ text:
 switch:
   - platform: template
     id: sw_alarm_day_mo
-    name: "Wecker Mo"
+    name: "Alarm Mon"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x01) != 0;
     restore_mode: DISABLED
@@ -356,7 +374,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x01;
   - platform: template
     id: sw_alarm_day_di
-    name: "Wecker Di"
+    name: "Alarm Tue"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x02) != 0;
     restore_mode: DISABLED
@@ -366,7 +384,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x02;
   - platform: template
     id: sw_alarm_day_mi
-    name: "Wecker Mi"
+    name: "Alarm Wed"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x04) != 0;
     restore_mode: DISABLED
@@ -376,7 +394,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x04;
   - platform: template
     id: sw_alarm_day_do
-    name: "Wecker Do"
+    name: "Alarm Thu"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x08) != 0;
     restore_mode: DISABLED
@@ -386,7 +404,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x08;
   - platform: template
     id: sw_alarm_day_fr
-    name: "Wecker Fr"
+    name: "Alarm Fri"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x10) != 0;
     restore_mode: DISABLED
@@ -396,7 +414,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x10;
   - platform: template
     id: sw_alarm_day_sa
-    name: "Wecker Sa"
+    name: "Alarm Sat"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x20) != 0;
     restore_mode: DISABLED
@@ -406,7 +424,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x20;
   - platform: template
     id: sw_alarm_day_so
-    name: "Wecker So"
+    name: "Alarm Sun"
     optimistic: true
     lambda: return (id(alarm_days_mask) & 0x40) != 0;
     restore_mode: DISABLED
@@ -416,7 +434,7 @@ switch:
       - lambda: id(alarm_days_mask) &= ~0x40;
   - platform: template
     id: sw_alarm_enabled
-    name: "Wecker aktiv"
+    name: "Alarm Enabled"
     optimistic: true
     restore_mode: RESTORE_DEFAULT_ON
     lambda: return id(alarm_enabled);
@@ -505,8 +523,20 @@ switch:
     turn_off_action:
       - lambda: id(scr_iaq) = false;
 
-# ---------- Button actions (was der Button am Gerät tut) ----------
+# ---------- Button actions (what the button does on the device) ----------
 select:
+  - platform: template
+    id: alarm_sound
+    name: "Alarm Sound"
+    optimistic: true
+    restore_value: true
+    initial_option: Classic
+    options:
+      - Classic
+      - Beep
+      - Digital
+      - Mechanical
+      - Simple
   - platform: template
     id: btn1_tap_action
     name: "Button 1 tap action"
@@ -615,7 +645,7 @@ text_sensor:
     iaq_accuracy:
       name: "IAQ Accuracy"
 
-# ---------- Buttons: Touch auf GPIO4 / GPIO5 ----------
+# ---------- Buttons: touch on GPIO4 / GPIO5 ----------
 binary_sensor:
   - platform: gpio
     id: btn1
@@ -720,7 +750,7 @@ event:
       - single_tap
       - long_press
 
-# ---------- BLE Proxy (im UI schaltbar) ----------
+# ---------- BLE Proxy (switchable in the UI) ----------
 esp32_ble:
   id: ble
 esp32_ble_tracker:
@@ -729,23 +759,23 @@ bluetooth_proxy:
   active: true
   connection_slots: 3
 
-# ---------- Test-Button Wecker ----------
+# ---------- Alarm test buttons ----------
 button:
   - platform: template
     id: alarm_test_button
-    name: "Wecker Test"
+    name: "Alarm Test"
     on_press:
       then:
         - script.execute: alarm_start
   - platform: template
     id: alarm_snooze_button
-    name: "Wecker Snooze"
+    name: "Alarm Snooze"
     on_press:
       then:
         - script.execute: alarm_snooze
   - platform: template
     id: alarm_off_button
-    name: "Wecker Aus"
+    name: "Alarm Off"
     on_press:
       then:
         - script.execute: alarm_off
@@ -779,11 +809,23 @@ media_player:
       num_channels: 1
       bitrate: 64
     files:
-      - id: wecker_wav
+      - id: snd_classic
         file:
           type: local
-          path: wecker.wav
-      - id: wecker_mp3
+          path: alarm_classic.wav
+      - id: snd_beep
         file:
           type: local
-          path: wecker.mp3
+          path: alarm_beep.wav
+      - id: snd_digital
+        file:
+          type: local
+          path: alarm_digital.wav
+      - id: snd_mechanical
+        file:
+          type: local
+          path: alarm_mechanical.wav
+      - id: snd_simple
+        file:
+          type: local
+          path: alarm_simple.wav

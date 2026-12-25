@@ -13,12 +13,13 @@ mode, a configurable button layout and a BLE proxy you can switch off in the UI.
 - **BME680 + BSEC2** — temperature, humidity, pressure, gas resistance, IAQ,
   static IAQ, CO₂ equivalent, breath VOC
 - **Alarm clock in the firmware** (no Home Assistant required to ring):
-  - configurable wake time (`Weckzeit`, default 07:05) and weekday switches
-    (Mo–So, default Mo–Fr)
+  - configurable wake time (`Alarm Time`, default 07:05) and weekday switches
+    (Mon–Sun, default Mon–Fri)
   - snooze: 9 minutes, short tap on either button
-  - off: long press on button 2, short confirmation on the display
-  - tone: WAV embedded in the flash, played by the onboard I2S speaker
-  - HA-side test buttons: *Wecker Test*, *Wecker Snooze*, *Wecker Aus*
+  - off: long press on button 2, 5 s confirmation on the display
+  - 5 selectable tones (`Alarm Sound`: Classic, Beep, Digital, Mechanical,
+    Simple) — WAV embedded in the flash, played by the onboard I2S speaker
+  - HA-side test buttons: *Alarm Test*, *Alarm Snooze*, *Alarm Off*
 - **Night mode** — display off between the configured hours, a button touch
   wakes it for 30 seconds
 - **Button actions** — tap and long press of both touch buttons are selectable
@@ -57,19 +58,21 @@ afterwards can use ESPHome OTA.
 
 ### Alarm sound files
 
-Two files are referenced by `media_player` and must sit next to `atmos.yaml`
+Five files are referenced by `media_player` and must sit next to `atmos.yaml`
 (they are not included in the repo):
 
-| File | Format |
-|---|---|
-| `wecker.wav` | 16 kHz, mono, 16-bit PCM |
-| `wecker.mp3` | MP3, mono, 16 kHz |
+| File | Tone | Format |
+|---|---|---|
+| `alarm_classic.wav` | Classic | 16 kHz, mono, 16-bit PCM |
+| `alarm_beep.wav` | Beep | 16 kHz, mono, 16-bit PCM |
+| `alarm_digital.wav` | Digital | 16 kHz, mono, 16-bit PCM |
+| `alarm_mechanical.wav` | Mechanical | 16 kHz, mono, 16-bit PCM |
+| `alarm_simple.wav` | Simple | 16 kHz, mono, 16-bit PCM |
 
 Convert any alarm tone with ffmpeg:
 
 ```sh
-ffmpeg -i my-alarm.mp3 -ac 1 -ar 16000 -c:a pcm_s16le wecker.wav
-ffmpeg -i my-alarm.mp3 -ac 1 -ar 16000 -c:a libmp3lame -b:a 64k wecker.mp3
+ffmpeg -i my-alarm.mp3 -ac 1 -ar 16000 -c:a pcm_s16le alarm_classic.wav
 ```
 
 ## Entities
