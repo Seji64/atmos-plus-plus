@@ -278,7 +278,9 @@ display:
         char buf[16];
         switch (id(screen_index)) {
           case 1:
-            sprintf(buf, "%4.1fC", id(temp).state);
+            // Room temperature from the Zigbee sensor in HA; BME680 own reading only as fallback
+            // (the on-board sensor sits in a warm housing -> reads ~7 K high).
+            sprintf(buf, "%4.1fC", (id(room_temp).state > -50.0f) ? id(room_temp).state : id(temp).state);
             break;
           case 2:
             sprintf(buf, "%4.0f%%", id(hum).state);
@@ -603,7 +605,9 @@ bme68x_bsec2_i2c:
   operating_age: 28d
   sample_rate: LP
   supply_voltage: 3.3V
-  temperature_offset: 0
+  # BSEC_INPUT_HEATSOURCE: positive value = sensor is this many K hotter than ambient.
+  # Measured: BME680 in the clock housing reads ~26.3 °C at 19 °C room temperature.
+  temperature_offset: 7.0
   state_save_interval: 6hours
 
 sensor:
@@ -633,6 +637,15 @@ sensor:
     breath_voc_equivalent:
       id: voc
       name: "Breath VOC"
+  # Room temperature imported from HA (Zigbee sensor) — the one shown on the temperature screen
+  - platform: homeassistant
+    id: room_temp_raw
+    entity_id: sensor.tha_bedroom_temperature
+  - platform: template
+    id: room_temp
+    name: "Room Temperature"
+    accuracy_decimals: 1
+    lambda: return id(room_temp_raw).state;
   - platform: wifi_signal
     name: "WiFi Signal"
     update_interval: 60s

@@ -12,6 +12,11 @@ mode, a configurable button layout and a BLE proxy you can switch off in the UI.
   humidity, pressure, gas resistance and IAQ
 - **BME680 + BSEC2** — temperature, humidity, pressure, gas resistance, IAQ,
   static IAQ, CO₂ equivalent, breath VOC
+  - self-heating offset (`temperature_offset: 7`) so the on-board sensor reads
+    room temperature instead of the warm housing
+  - the *temperature screen* shows a room sensor from Home Assistant
+    (`room_temp_raw` → `sensor.tha_bedroom_temperature`, adjust to your own
+    Zigbee sensor); the BME680 value is the fallback
 - **Alarm clock in the firmware** (no Home Assistant required to ring):
   - configurable wake time (`Alarm Time`, default 07:05) and weekday switches
     (Mon–Sun, default Mon–Fri)
