@@ -1,14 +1,14 @@
 {
   "name": "Atmos++",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "builds": [
     {
       "chipFamily": "ESP32-C6",
       "ota": {
-        "path": "atmos-plus-plus-1.2.1.ota.bin",
-        "md5": "f9b1ae527ab88c78a3e094025cc7268d",
-        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.2.1",
-        "summary": "Fixes the update check (TLS receive buffer); the update entity reports version and release notes."
+        "path": "atmos-plus-plus-1.2.2.ota.bin",
+        "md5": "4571c4b895c81605beca8df11440d9f7",
+        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.2.2",
+        "summary": "Version bump \u2014 exercises the Home Assistant update path end to end."
       }
     }
   ]
