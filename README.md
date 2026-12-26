@@ -151,7 +151,9 @@ docker run --rm -v "$PWD":/config ghcr.io/esphome/esphome:latest upload atmos.ya
 
 No `secrets.yaml` is required: the YAML uses placeholder `substitutions`
 (`ota_password`, `ap_password`) and contains no WiFi credentials. Override the
-substitutions at the top of the file for your own build.
+substitutions at the top of the file for your own build. The compact 5×7 pixel
+font used on the 32×8 matrix lives in `atmos_font.h` (shipped with the repo;
+`scripts/gen_font.py` regenerates it).
 
 > Compiling your WiFi network in (`wifi: ssid:` / `password:`) still works, but
 > then the image is not shareable — and note that ESPHome only keeps

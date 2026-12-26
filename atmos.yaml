@@ -7,11 +7,13 @@ substitutions:
 esphome:
   name: atmos
   friendly_name: Atmos Smart Clock
+  includes:
+    - atmos_font.h
   project:
     # Bump the version on every release — the update manifest on GitHub Pages
     # (https://seji64.github.io/atmos-plus-plus/manifest.json) carries the same number.
     name: seji64.atmos-plus-plus
-    version: "1.2.2"
+    version: "1.2.3"
 
 esp32:
   board: esp32-c6-devkitc-1
@@ -303,33 +305,33 @@ display:
         id(msg_until) = 0;
       }
       if (!id(custom_message).empty()) {
-        it.printdigit(0, id(custom_message).c_str());
+        atmos_font::draw_text_centered(it, id(custom_message).c_str());
       } else if (id(sntp_time).now().is_valid()) {
         auto t = id(sntp_time).now();
         char buf[16];
         switch (id(screen_index)) {
           case 1:
-            sprintf(buf, "%4.1fC", id(temp).state);
+            sprintf(buf, "%.1fC", id(temp).state);
             break;
           case 2:
-            sprintf(buf, "%4.0f%%", id(hum).state);
+            sprintf(buf, "%.0f%%", id(hum).state);
             break;
           case 3:
-            sprintf(buf, "%4.0fhP", id(pres).state);
+            sprintf(buf, "%.0fhP", id(pres).state);
             break;
           case 4:
-            sprintf(buf, "%4.0fk", id(gas).state);
+            sprintf(buf, "%.1fk", id(gas).state / 1000.0f);
             break;
           case 5:
-            sprintf(buf, "IAQ %3.0f", id(iaq).state);
+            sprintf(buf, "IAQ %.0f", id(iaq).state);
             break;
           default:
             sprintf(buf, "%02d:%02d", t.hour, t.minute);
             break;
         }
-        it.printdigit(0, buf);
+        atmos_font::draw_text_centered(it, buf);
       } else {
-        it.printdigit(0, "--:--");
+        atmos_font::draw_text_centered(it, "--:--");
       }
 
 # ---------- Brightness ----------
