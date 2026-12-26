@@ -13,7 +13,7 @@ esphome:
     # Bump the version on every release — the update manifest on GitHub Pages
     # (https://seji64.github.io/atmos-plus-plus/manifest.json) carries the same number.
     name: seji64.atmos-plus-plus
-    version: "1.2.3"
+    version: "1.2.4"
 
 esp32:
   board: esp32-c6-devkitc-1
@@ -323,7 +323,7 @@ display:
             sprintf(buf, "%.1fk", id(gas).state / 1000.0f);
             break;
           case 5:
-            sprintf(buf, "IAQ %.0f", id(iaq).state);
+            sprintf(buf, "IAQ%.0f", id(iaq).state);
             break;
           default:
             sprintf(buf, "%02d:%02d", t.hour, t.minute);
