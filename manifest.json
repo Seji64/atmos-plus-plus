@@ -1,14 +1,14 @@
 {
   "name": "Atmos++",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "builds": [
     {
       "chipFamily": "ESP32-C6",
       "ota": {
-        "path": "atmos-plus-plus-1.2.4.ota.bin",
-        "md5": "7415088d118eac19a789c3ec419d057e",
-        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.2.4",
-        "summary": "IAQ screen fits three-digit values (IAQ115)."
+        "path": "atmos-plus-plus-1.3.0.ota.bin",
+        "md5": "548ae26417d7a947f589405950b84953",
+        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.3.0",
+        "summary": "Stock-style 5x7 font: static when it fits, marquee when the text is wider."
       }
     }
   ]
