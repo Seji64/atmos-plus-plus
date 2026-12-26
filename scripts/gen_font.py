@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Generate atmos_font.h: compact 5x7 pixel font for the 32x8 MAX7219 matrix."""
+"""Generate atmos_font.h: classic 5x7 pixel font for the 32x8 MAX7219 matrix.
+
+5 px wide glyphs, 1 px spacing (the stock firmware's MD_MAX72xx look). The
+firmware draws centered when the text fits in 32 columns and lets the display
+scroll when it doesn't (same rule as the stock firmware).
+"""
 from pathlib import Path
 
 G = {}
-def add(ch, rows, width=None):
+def add(ch, rows):
     assert all(len(r) == len(rows[0]) for r in rows), (ch, [len(r) for r in rows])
     assert len(rows) == 7, (ch, len(rows))
     G[ch] = rows
 
-add(' ', [".."]*7)
+add(' ', [".."] * 7)
 add('0', [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."])
-add('1', ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", "#####"])
+add('1', [".#.", "##.", ".#.", ".#.", ".#.", ".#.", "###"])
 add('2', [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"])
 add('3', ["####.", "....#", "....#", ".###.", "....#", "....#", "####."])
 add('4', ["...#.", "..##.", ".#.#.", "#..#.", "#####", "...#.", "...#."])
@@ -23,37 +28,39 @@ add(':', ["..", "##", "##", "..", "##", "##", ".."])
 add('.', ["..", "..", "..", "..", "..", "##", "##"])
 add('%', ["##..#", "##..#", "...#.", "..#..", ".#...", "#..##", "#..##"])
 add('-', ["...", "...", "...", "###", "...", "...", "..."])
-add('!', ["#", "#", "#", "#", "#", ".", "#"])
-add('?', [".##.", "#..#", "...#", "..#.", "..#.", "....", "..#."])
-add('/', ["...#", "...#", "..#.", "..#.", ".#..", ".#..", "#..."])
-add('A', [".##.", "#..#", "#..#", "####", "#..#", "#..#", "#..#"])
-add('B', ["###.", "#..#", "#..#", "###.", "#..#", "#..#", "###."])
-add('C', [".##.", "#..#", "#...", "#...", "#...", "#..#", ".##."])
-add('D', ["###.", "#..#", "#..#", "#..#", "#..#", "#..#", "###."])
-add('E', ["####", "#...", "#...", "###.", "#...", "#...", "####"])
-add('F', ["####", "#...", "#...", "###.", "#...", "#...", "#..."])
-add('G', [".##.", "#..#", "#...", "#.##", "#..#", "#..#", ".##."])
-add('H', ["#..#", "#..#", "#..#", "####", "#..#", "#..#", "#..#"])
+add('!', [".#", ".#", ".#", ".#", ".#", "..", ".#"])
+add('?', [".###.", "#...#", "....#", "...#.", "..#..", ".....", "..#.."])
+add('/', ["....#", "...#.", "...#.", "..#..", ".#...", ".#...", "#...."])
+add('A', [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"])
+add('B', ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."])
+add('C', [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."])
+add('D', ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."])
+add('E', ["#####", "#....", "#....", "####.", "#....", "#....", "#####"])
+add('F', ["#####", "#....", "#....", "####.", "#....", "#....", "#...."])
+add('G', [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".####"])
+add('H', ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"])
 add('I', ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"])
-add('J', ["..##", "...#", "...#", "...#", "...#", "#..#", ".##."])
-add('K', ["#..#", "#..#", "#.#.", "##..", "#.#.", "#..#", "#..#"])
-add('L', ["#...", "#...", "#...", "#...", "#...", "#...", "####"])
-add('M', ["#..#", "####", "#.##", "#..#", "#..#", "#..#", "#..#"])
-add('N', ["#..#", "##.#", "#.##", "#..#", "#..#", "#..#", "#..#"])
-add('O', [".##.", "#..#", "#..#", "#..#", "#..#", "#..#", ".##."])
-add('P', ["##.", "#.#", "#.#", "##.", "#..", "#..", "#.."])
-add('Q', [".##.", "#..#", "#..#", "#..#", "#..#", "#.##", ".###"])
-add('R', ["###.", "#..#", "#..#", "###.", "#.#.", "#..#", "#..#"])
-add('S', [".###", "#...", "#...", ".##.", "...#", "...#", "###."])
-add('T', ["####", ".#..", ".#..", ".#..", ".#..", ".#..", ".#.."])
-add('U', ["#..#", "#..#", "#..#", "#..#", "#..#", "#..#", ".##."])
-add('V', ["#..#", "#..#", "#..#", "#..#", "#..#", ".##.", ".##."])
-add('W', ["#..#", "#..#", "#..#", "#..#", "####", "####", "#..#"])
-add('X', ["#..#", "#..#", ".##.", "..#.", ".##.", "#..#", "#..#"])
-add('Y', ["#..#", "#..#", ".##.", "..#.", "..#.", "..#.", "..#."])
-add('Z', ["####", "...#", "..#.", ".#..", "#...", "#...", "####"])
-add('h', ["#..", "#..", "##.", "#.#", "#.#", "#.#", "#.#"])
-add('k', ["#...", "#...", "#..#", "#.#.", "##..", "#.#.", "#..#"])
+add('J', ["..###", "....#", "....#", "....#", "....#", "#...#", ".###."])
+add('K', ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"])
+add('L', ["#....", "#....", "#....", "#....", "#....", "#....", "#####"])
+add('M', ["#...#", "##.##", "#.#.#", "#...#", "#...#", "#...#", "#...#"])
+add('N', ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"])
+add('O', [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."])
+add('P', ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."])
+add('Q', [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"])
+add('R', ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"])
+add('S', [".####", "#....", "#....", ".###.", "....#", "....#", "####."])
+add('T', ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."])
+add('U', ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."])
+add('V', ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."])
+add('W', ["#...#", "#...#", "#...#", "#...#", "#.#.#", "##.##", "#...#"])
+add('X', ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"])
+add('Y', ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."])
+add('Z', ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"])
+add('a', [".....", ".....", ".###.", "....#", ".####", "#...#", ".####"])
+add('h', ["#....", "#....", "#.##.", "##..#", "#...#", "#...#", "#...#"])
+add('k', ["#....", "#....", "#..#.", "#.#..", "##...", "#.#..", "#..#."])
+add('\xb0', [".#.", "#.#", ".#.", "...", "...", "...", "..."])  # degree sign (Latin-1 0xB0)
 
 def cols_of(rows):
     cols = []
@@ -70,12 +77,14 @@ print("glyph count:", len(G), "max width:", max(len(r[0]) for r in G.values()))
 # ---- C++ header ----
 out = []
 out.append("#pragma once")
-out.append("// Compact 5x7 pixel font for the 32x8 MAX7219 matrix (4 chips).")
+out.append("// Classic 5x7 pixel font for the 32x8 MAX7219 matrix (4 chips).")
 out.append("//")
-out.append("// max7219digit's own font puts one glyph per MAX7219 chip (8 px wide), so only")
-out.append("// 4 characters fit on the 32-column clock face - too few for \"HH:MM\". This")
-out.append("// font uses 5 px digits / 4 px letters plus 1 px spacing, which fits a full")
-out.append("// time (5 chars) and most screen strings, centered on the 32 columns.")
+out.append("// Same look as the stock firmware's MD_MAX72xx variable-pitch font: digits and")
+out.append("// upper-case letters 5 px wide, '1' and 'I' 3 px, ':' 2 px, 1 px spacing.")
+out.append("// ESPHome's max7219digit.printdigit() puts one glyph per chip (8 px) which")
+out.append("// only fits 4 characters; this renderer draws pixels across the whole")
+out.append("// 32-column buffer. show_text() centers text that fits and draws it")
+out.append("// left-aligned (wider than 32 -> the display scrolls it) when it does not.")
 out.append("// Generated by scripts/gen_font.py - edit there and regenerate.")
 out.append("")
 out.append("#include <cstdint>")
@@ -92,14 +101,19 @@ for code in range(32, 127):
     ch = chr(code)
     if ch in G:
         c = cols_of(G[ch])
-        out.append('    {%d, {%s}},  // %r' % (len(c), ", ".join("0x%02X" % v for v in c) + ", 0, 0"[:0], ch))
+        out.append("    {%d, {%s}},  // %r" % (len(c), ", ".join("0x%02X" % v for v in c), ch))
     else:
         out.append("    {0, {0, 0, 0, 0, 0}},  // %r" % ch)
 out.append("};")
 out.append("")
+_deg = cols_of(G['\xb0'])
+out.append("static const Glyph kDegree = {%d, {%s}};" % (len(_deg), ", ".join("0x%02X" % v for v in _deg)))
+out.append("")
 out.append("inline const Glyph &glyph_for(char c) {")
 out.append("  static const Glyph blank = {2, {0, 0, 0, 0, 0}};")
 out.append("  const unsigned char u = static_cast<unsigned char>(c);")
+out.append("  if (u == 0xB0)  // Latin-1 degree sign")
+out.append("    return kDegree;")
 out.append("  if (u >= 32 && u <= 126 && kGlyphs[u - 32].width != 0)")
 out.append("    return kGlyphs[u - 32];")
 out.append("  if (u >= 'a' && u <= 'z')  // fall back to the upper-case glyph")
@@ -107,18 +121,18 @@ out.append("    return glyph_for(static_cast<char>(u - 32));")
 out.append("  return blank;")
 out.append("}")
 out.append("")
-out.append("/// Draw `text` centered in `width` columns using the compact font.")
-out.append("template <typename D> inline void draw_text_centered(D &disp, const char *text, int width = 32) {")
+out.append("inline int text_width(const char *text) {")
 out.append("  if (text == nullptr)")
-out.append("    return;")
+out.append("    return 0;")
 out.append("  int total = 0;")
 out.append("  for (const char *p = text; *p; ++p)")
 out.append("    total += glyph_for(*p).width + 1;")
-out.append("  if (total > 0)")
-out.append("    total -= 1;")
-out.append("  int x = (width - total) / 2;")
-out.append("  if (x < 0)")
-out.append("    x = 0;")
+out.append("  return total > 0 ? total - 1 : 0;")
+out.append("}")
+out.append("")
+out.append("template <typename D> inline void draw_text(D &disp, const char *text, int x) {")
+out.append("  if (text == nullptr)")
+out.append("    return;")
 out.append("  for (const char *p = text; *p; ++p) {")
 out.append("    const Glyph &g = glyph_for(*p);")
 out.append("    for (int cx = 0; cx < g.width; cx++) {")
@@ -126,7 +140,7 @@ out.append("      const uint8_t col = g.cols[cx];")
 out.append("      for (int ry = 0; ry < 7; ry++) {")
 out.append("        if (col & (1u << ry)) {")
 out.append("          const int px = x + cx;")
-out.append("          if (px >= 0 && px < width)")
+out.append("          if (px >= 0)")
 out.append("            disp.draw_pixel_at(px, ry, COLOR_ON);")
 out.append("        }")
 out.append("      }")
@@ -135,31 +149,44 @@ out.append("    x += g.width + 1;")
 out.append("  }")
 out.append("}")
 out.append("")
+out.append("/// Center when the text fits in `width` columns, otherwise draw it from column 0")
+out.append("/// and extend the buffer by a few blank columns so the display scrolls it")
+out.append("/// (requires scroll_enable: true on the max7219digit display).")
+out.append("template <typename D> inline void show_text(D &disp, const char *text, int width = 32) {")
+out.append("  const int w = text_width(text);")
+out.append("  if (w <= width) {")
+out.append("    draw_text(disp, text, (width - w) / 2);")
+out.append("    return;")
+out.append("  }")
+out.append("  draw_text(disp, text, 0);")
+out.append("  disp.draw_pixel_at(w + 8, 0, COLOR_OFF);  // resize only: 8 blank columns between passes")
+out.append("}")
+out.append("")
 out.append("}  // namespace atmos_font")
 Path('/home/hermes/.hermes/cache/scratch/ap/atmos_font.h').write_text("\n".join(out) + "\n")
 print("wrote atmos_font.h,", len("\n".join(out)), "bytes")
 
-# ---- render previews as text art ----
-def render(text):
-    # mimic draw_text_centered
+# ---- text previews ----
+def render(text, width=32, height=8):
     widths = []
     for ch in text:
-        w = len(G[ch][0]) if ch in G else (len(G[ch.upper()][0]) if ch.upper() in G else 2)
-        widths.append(w)
+        g = G.get(ch) or G.get(ch.upper()) or G[' ']
+        widths.append(len(g[0]))
     total = sum(widths) + len(text) - 1
-    x = max(0, (32 - total) // 2)
-    grid = [[' ']*32 for _ in range(8)]
+    x = max(0, (width - total) // 2) if total <= width else 0
+    grid = [[' '] * max(width, total) for _ in range(height)]
     for ch, w in zip(text, widths):
-        rows = G.get(ch) or G.get(ch.upper()) or [".."]*7
+        rows = G.get(ch) or G.get(ch.upper()) or G[' ']
         for cx in range(w):
             for ry in range(7):
                 if rows[ry][cx] == '#':
                     px = x + cx
-                    if 0 <= px < 32:
+                    if 0 <= px < len(grid[0]):
                         grid[ry][px] = '#'
         x += w + 1
-    return "\n".join(''.join(r) for r in grid)
+    return total, "\n".join(''.join(r) for r in grid)
 
-for s in ["16:12", "09:05", "17.6C", "85%", "1001hP", "48.5k", "IAQ 50", "--:--", "HALLO"]:
-    print("\n" + s)
-    print(render(s))
+for s in ["16:12", "18.2\xb0C", "-18.2\xb0C", "73%", "999 hPa", "1013 hPa", "74.5k", "AQ115", "--:--", "HALLO WELT"]:
+    total, art = render(s)
+    print("\n%r width=%d %s" % (s, total, "static" if total <= 32 else "SCROLL"))
+    print(art)

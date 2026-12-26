@@ -151,9 +151,12 @@ docker run --rm -v "$PWD":/config ghcr.io/esphome/esphome:latest upload atmos.ya
 
 No `secrets.yaml` is required: the YAML uses placeholder `substitutions`
 (`ota_password`, `ap_password`) and contains no WiFi credentials. Override the
-substitutions at the top of the file for your own build. The compact 5×7 pixel
-font used on the 32×8 matrix lives in `atmos_font.h` (shipped with the repo;
-`scripts/gen_font.py` regenerates it).
+substitutions at the top of the file for your own build. The 5×7 pixel font used
+on the 32×8 matrix lives in `atmos_font.h` (shipped with the repo;
+`scripts/gen_font.py` regenerates it): 5-px wide glyphs with 1-px spacing, like
+the stock firmware's MD_MAX72xx font. Texts that don't fit the 32 columns (e.g.
+the pressure screen `1009 hPa`) scroll across the display — same rule as the
+stock firmware, which measured the text and fell back to a marquee.
 
 > Compiling your WiFi network in (`wifi: ssid:` / `password:`) still works, but
 > then the image is not shareable — and note that ESPHome only keeps
