@@ -1,14 +1,14 @@
 {
   "name": "Atmos++",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "builds": [
     {
       "chipFamily": "ESP32-C6",
       "ota": {
-        "path": "atmos-plus-plus-1.2.3.ota.bin",
-        "md5": "ed2bcae692cd3b7252e53842938e8a03",
-        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.2.3",
-        "summary": "Compact 5x7 font: the clock face shows the full HH:MM again (and every screen fits)."
+        "path": "atmos-plus-plus-1.2.4.ota.bin",
+        "md5": "7415088d118eac19a789c3ec419d057e",
+        "release_url": "https://github.com/Seji64/atmos-plus-plus/releases/tag/v1.2.4",
+        "summary": "IAQ screen fits three-digit values (IAQ115)."
       }
     }
   ]
